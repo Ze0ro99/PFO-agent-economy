@@ -1,5 +1,3 @@
-import ResearchWorkspace from '@/components/ResearchWorkspace';
-
-export default function HomePage() {
-  return <ResearchWorkspace />;
-}
+import {PORTAL} from "@/lib/portal-contract.mjs";
+const features=["Creator listings, licensing and IP permissions","Agent and contract draft catalog","Verified usage, reviews and reputation events","Price transparency and rental/sale design","Pi settlement gates; PFO/PFOs remain non-transferable accounting points"];
+export default function Home(){return <main className="page"><div className="top">FORESIGHT PATHS · PORTAL / {PORTAL.id.toUpperCase()}</div><section className="card"><p>INDEPENDENT PRODUCT WORKSPACE</p><h1>PFO Agent Economy</h1><p>Creator-owned agents, smart-contract drafts and transparent reputation</p><div className="grid">{features.map(item=><div className="item" key={item}>{item}</div>)}</div><p style={{marginTop:28}}>This is an isolated portal foundation. Capability claims require source evidence, authorization, network separation and passing acceptance checks.</p></section></main>}
