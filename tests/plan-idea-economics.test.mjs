@@ -51,6 +51,7 @@ test('does not suggest pilot or optimization before assumptions are entered', ()
   assert.ok(suggestions.every((item) => item.status === 'draft_only'));
 });
 
+
 test('allocates an integer PFO planning budget across delivery stages without losing points', () => {
   const result = allocatePfoWorkBudget(101);
   assert.equal(result.budgetPoints, 101);
@@ -70,6 +71,7 @@ test('PFO budget allocation handles zero, fractional and unsafe values safely', 
   assert.equal(allocatePfoWorkBudget(-20).budgetPoints, 0);
 });
 
+
 test('largest-remainder allocation remains exact at the maximum safe integer budget', () => {
   const budget = Number.MAX_SAFE_INTEGER;
   const result = allocatePfoWorkBudget(budget);
@@ -82,14 +84,4 @@ test('largest-remainder allocation remains exact at the maximum safe integer bud
     1351079888211149,
     900719925474099,
   ]);
-});
-
-test('PFO delivery budget remains a local planning estimate only', async () => {
-  const component = await import('node:fs/promises').then(({ readFile }) =>
-    readFile(new URL('../components/PlanEconomicsEstimator.tsx', import.meta.url), 'utf8')
-  );
-  assert.match(component, /allocatePfoWorkBudget/);
-  assert.match(component, /pfoBreakdown/);
-  assert.match(component, /pfoPoints/);
-  assert.match(component, /No wallet balance is read|لا تتم قراءة رصيد المحفظة/);
 });

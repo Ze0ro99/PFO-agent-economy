@@ -1,5 +1,2 @@
-import ResearchWorkspace from '@/components/ResearchWorkspace';
-
-export default function HomePage() {
-  return <ResearchWorkspace />;
-}
+import PlanEconomics from "@/components/PlanEconomics";
+export default function Home(){return <PlanEconomics/>;}
