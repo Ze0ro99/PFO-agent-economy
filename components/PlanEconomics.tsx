@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { allocatePfoWorkBudget, calculatePlanEconomics, recommendPlanAgents } from "@/lib/plan-idea-economics.mjs";
+import MarketplaceDraftWorkspace from "@/components/MarketplaceDraftWorkspace";
 
 function numeric(value:string){const parsed=Number(value);return Number.isFinite(parsed)&&parsed>=0?parsed:0;}
 function pi(value:number|null){return value===null?"—":value.toFixed(6)+" Pi";}
@@ -50,5 +51,6 @@ export default function PlanEconomics(){
    <h2>Suggested agents</h2>
    {suggestions.map((item,index)=><div className="economics-agent" key={item.title}><strong>{index+1}. {item.title}</strong><p>{item.reason}</p><span className="draft-badge">{item.status}</span></div>)}
   </section>
+  <MarketplaceDraftWorkspace />
  </main>;
 }
